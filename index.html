@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <h1>To-do App</h1>
+<div class="app">
+    
+
+    <div id="main">
+        <div class="container">
+            <form id="form">
+
+                <input id="task" placeholder="Enter Task" name="task" />
+                <input id="info" placeholder="Infomation" name="info" />
+
+
+
+                <select id="priority">
+                    <option selected disabled>Select Priority</option>
+                    <option value="high">High</option>
+                    <option value="normal">Normal</option>
+                    <option value="low">Low</option>
+                </select>
+                <button id="btn" type="submit">Add Task</button>
+            </form>
+        </div>
+            <ol id="tasks">
+                <!-- <li class="task">
+                    <span><input type="checkbox" class="checkbox"></span>
+                    <p>task1</p>
+                    <p>information</p>
+                    <p>High</p>
+                    <button>edit</button>
+                    <button>delete</button>
+                </li> -->
+            </ol>
+    </div>
+
+    <div class="filters">
+        <select name="" id="filter">
+            <option selected disabled>Filter Your Task</option>
+            <option value="all">All</option>
+            <option value="high">High</option>
+            <option value="normal">Normal</option>
+            <option value="low">Low</option>
+        </select>
+    </div>
+    <div class="searchBox">
+        
+        <input type="text" id="search" placeholder="Search Your Task">
+    </div>
+    </div>
+
+</body>
+<script src="index.js"></script>
+
+</html>
