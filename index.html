@@ -10,27 +10,56 @@
 
 <body>
     <h1>To-do App</h1>
-<div class="app">
-    
 
-    <div id="main">
-        <div class="container">
-            <form id="form">
+    <div class="theme-toggle">
+        <input type="checkbox" id="toggle-btn">
 
-                <input id="task" placeholder="Enter Task" name="task" />
-                <input id="info" placeholder="Infomation" name="info" />
+        <label for="toggle-btn" class="toggle-label">
+            <span class="toggle-ball"></span>
+        </label>
+    </div>
+
+    <div class="app">
+
+
+        <div id="main">
+            <div class="container">
+                <form id="form">
+
+                    <input id="task" placeholder="Enter Task" name="task" />
+                    <input id="info" placeholder="Description" name="info" />
 
 
 
-                <select id="priority">
-                    <option selected disabled>Select Priority</option>
+                    <select id="priority">
+                        <option selected disabled>Select Priority</option>
+                        <option value="high">High</option>
+                        <option value="normal">Normal</option>
+                        <option value="low">Low</option>
+                    </select>
+                    <button id="btn" type="submit">Add Task</button>
+                    <button id="cancelBtn" type="button" style="display:none;">Cancel</button>
+                </form>
+            </div>
+                  
+            <div id="filter-container">
+                <div class="filters">
+                <select name="" id="filter">
+                    <option selected disabled>Filter Your Task</option>
+                    <option value="all">All</option>
                     <option value="high">High</option>
                     <option value="normal">Normal</option>
                     <option value="low">Low</option>
                 </select>
-                <button  id="btn" type="submit" >Add Task</button>
-            </form>
+            </div>
+
+            <div class="searchBox">
+
+            <input type="text" id="search" placeholder="Search Your Task">
         </div>
+            </div>
+            
+
             <ol id="tasks">
                 <!-- <li class="task">
                     <span><input type="checkbox" class="checkbox"></span>
@@ -41,21 +70,10 @@
                     <button>delete</button>
                 </li> -->
             </ol>
-    </div>
+        </div>
 
-    <div class="filters">
-        <select name="" id="filter">
-            <option selected disabled>Filter Your Task</option>
-            <option value="all">All</option>
-            <option value="high">High</option>
-            <option value="normal">Normal</option>
-            <option value="low">Low</option>
-        </select>
-    </div>
-    <div class="searchBox">
-        
-        <input type="text" id="search" placeholder="Search Your Task">
-    </div>
+
+
     </div>
 
 </body>

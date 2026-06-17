@@ -1,3 +1,49 @@
+/*_______________________Dark Mode___________________  */
+:root {
+  /* Backgrounds */
+  --bg-main: #f5f1eb;
+  --bg-card: rgba(255, 255, 255, 0.75);
+  --bg-input: rgba(255, 255, 255, 0.95);
+
+  /* Text */
+  --text-primary: #222;
+  --text-secondary: #666;
+
+  /* Borders */
+  --border-color: rgba(255, 255, 255, 0.8);
+
+  /* Buttons */
+  --btn-bg: #222;
+  --btn-text: white;
+
+  /* Shadows */
+  --shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+
+  /* Toggle */
+  --toggle-bg: black;
+}
+
+body.dark {
+  --bg-main: #111827;
+  --bg-card: rgba(31, 41, 55, 0.9);
+  --bg-input: #1f2937;
+
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+
+  --border-color: #374151;
+
+  --btn-bg: #6366f1;
+  --btn-text: white;
+
+  --shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+
+  --toggle-bg: #6366f1;
+
+  --completed-card: rgba(55, 65, 81, 0.8);
+}
+/* ____________________________________________________________________ */
+
 * {
   margin: 0;
   padding: 0;
@@ -8,10 +54,20 @@
 body {
   min-height: 100vh;
   padding: 30px;
-
   background:
-    radial-gradient(circle at top left, #f7f3ee, transparent 40%),
-    radial-gradient(circle at bottom right, #ebe6df, transparent 40%), #f5f1eb;
+    radial-gradient(
+      circle at top left,
+      rgba(255, 255, 255, 0.2),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(255, 255, 255, 0.1),
+      transparent 40%
+    ),
+    var(--bg-main);
+
+  transition: 0.3s ease;
 }
 
 /* Heading */
@@ -23,9 +79,54 @@ h1 {
   font-size: 4rem;
   font-weight: 800;
 
-  color: #2c2c2c;
+  color: var(--text-primary);
 
   letter-spacing: -2px;
+}
+
+/* theme toggle */
+
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  height: 10rem;
+}
+
+#toggle-btn {
+  display: none;
+}
+
+.theme-label {
+  height: 10 rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.toggle-label {
+  width: 4rem;
+  height: 2rem;
+  background: var(--toggle-bg);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+}
+.toggle-ball {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+#toggle-btn:checked + .toggle-label {
+  background: white;
+}
+#toggle-btn:checked + .toggle-label .toggle-ball {
+  background-color: black;
+  transform: translateX(1.9rem);
 }
 
 #main {
@@ -42,11 +143,10 @@ h1 {
   max-width: 650px;
   padding: 35px;
 
-  background: rgba(255, 255, 255, 0.65);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
 
   backdrop-filter: blur(25px);
-
-  border: 1px solid rgba(255, 255, 255, 0.8);
 
   border-radius: 30px;
 
@@ -70,13 +170,11 @@ select {
   width: 100%;
   padding: 18px;
 
-  background: rgba(255, 255, 255, 0.95);
-
+  background: var(--bg-input);
+  color: var(--text-primary);
   border: none;
 
   border-radius: 18px;
-
-  color: #333;
 
   font-size: 15px;
 
@@ -125,9 +223,9 @@ input::placeholder {
 
   border-radius: 18px;
 
-  background: #222;
+  background: var(--btn-bg);
 
-  color: white;
+  color: var(--btn-text);
 
   font-weight: 700;
 
@@ -142,19 +240,54 @@ input::placeholder {
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
 }
 
+/* Cancel button */
+
+#cancelBtn {
+  width: 220px;
+  margin: auto;
+
+  padding: 16px;
+
+  border: none;
+
+  border-radius: 18px;
+
+  background: #f0f0f0;
+
+  color: #555;
+
+  font-weight: 700;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+
+  transition: all 0.3s ease;
+
+  cursor: pointer;
+}
+
+#cancelBtn:hover {
+  background: #e0e0e0;
+  transform: translateY(-2px);
+}
+
+#filter-container {
+  display: flex;
+  max-width: 650px;
+  width: 100%;
+  gap: 15px;
+  margin-top: 10px;
+}
+
 /* Filter + Search */
 
 .filters,
 .searchBox {
-  display: flex;
-  justify-content: center;
-
-  margin-top: 20px;
+  flex: 1;
 }
 
 #filter,
 #search {
-  width: 320px;
+  width: 100%;
 }
 
 /* Tasks */
@@ -168,7 +301,13 @@ input::placeholder {
 
 /* card fading */
 #tasks li.task-completed {
-  background: rgba(240, 240, 240, 0.8);
+    background: var(--completed-card);
+    opacity: 1;
+
+}
+
+body.dark #tasks li.task-completed {
+  background: rgba(55, 65, 81, 0.8);
 }
 
 .task,
@@ -194,11 +333,11 @@ input::placeholder {
   margin-bottom: 20px;
   padding: 25px;
   gap: 25px;
-  background: rgba(255, 255, 255, 0.75);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
   backdrop-filter: blur(20px);
   border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
 }
 
@@ -210,17 +349,17 @@ input::placeholder {
 
 .task {
   font-weight: 700;
-  color: #222;
+  color: var(--text-primary);
 }
 
 .description {
-  color: #666;
+  color: var(--text-secondary);
 }
 
 .priority {
   text-transform: uppercase;
   font-weight: 700;
-  color: #444;
+  color: var(--text-secondary);
 }
 
 /* Buttons */
@@ -279,7 +418,7 @@ input::placeholder {
 
 /* Mobile */
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
   h1 {
     font-size: 2.5rem;
   }
@@ -304,6 +443,9 @@ input::placeholder {
   .edit,
   .delete {
     width: 120px;
+  }
+  #filter-container {
+    flex-direction: column;
   }
   /* .checkbox {
     justify-self: start;
